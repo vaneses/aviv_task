@@ -1,0 +1,37 @@
+name: stg listing prices table
+description: |
+    The table is formed by uploading new data once an day.
+authors:
+    - Ivan Savin
+
+source:
+    params:
+        listing_table:            public.raw__listings
+
+    sql: |
+        INSERT INTO {target_table} (
+            listing_id,
+            price,
+            updated_at
+        )
+        SELECT DISTINCT
+            s.listing_id,
+            s.price,
+            s.updated_at
+        FROM {listing_table} s
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM {target_table} t
+            WHERE 
+                t.listing_id = s.listing_id
+                AND t.price = s.price
+                AND t.updated_at is not distinct from s.updated_at
+        )
+
+target:
+    schema:            public
+    name:              stg__listing_prices
+    columns:
+        - listing_id            text
+        - price                 numeric(12,2)
+        - updated_at            timestamp

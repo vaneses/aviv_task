@@ -1,0 +1,56 @@
+name: Deploy Airflow Production
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'airflow/**'
+      - '.github/workflows/airflow_prod.yml'
+
+jobs:
+  deploy-airflow-production:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Set up SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.$SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Add server to known_hosts
+        run: |
+          ssh-keyscan -p 3422 -H 37.221.71.183 >> ~/.ssh/known_hosts
+
+      - name: Create _.env-local file with secrets
+        run: |
+          echo "TELEGRAM_BOT_TOKEN=${{ secrets.TELEGRAM_BOT_TOKEN }}" >> ./airflow/.env-local
+          echo "DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }}" >> ./airflow/.env-local
+          echo "DOCKER_PASSWORD=${{ secrets.DOCKER_PASSWORD }}" >> ./airflow/.env-local
+          echo "ip_ch__robo__user=${{ secrets.ip_ch__robo__user }}" >> ./airflow/.env-local
+          echo "ip_ch__robo__pass=${{ secrets.ip_ch__robo__pass }}" >> ./airflow/.env-local
+          echo "ip_mongo__read__user=${{ secrets.ip_mongo__read__user }}" >> ./airflow/.env-local
+          echo "ip_mongo__read__pass=${{ secrets.ip_mongo__read__pass }}" >> ./airflow/.env-local
+          echo "ip_mailgun_key__prod=${{ secrets.ip_mailgun_key__prod }}" >> ./airflow/.env-local
+          echo "ip_promo_token=${{ secrets.ip_promo_token }}" >> ./airflow/.env-local
+          echo "s3_access_key__id=${{ secrets.S3_ACCESS_KEY_ID }}" >> ./airflow/.env-local
+          echo "s3_access_key__secret=${{ secrets.S3_SECRET_ACCESS_KEY }}" >> ./airflow/.env-local
+
+      - name: Transfer Project to Server
+        run: |
+          ssh -p 3422 -i ~/.ssh/id_ed25519 githubuser@37.221.71.183 "mkdir -p /opt/ds/src/airflow_prod"
+          scp -P 3422 -i ~/.ssh/id_ed25519 -r airflow/. githubuser@37.221.71.183:/opt/ds/src/airflow_prod
+
+      - name: Deploy Docker Compose Services
+        run: |
+          ssh -p 3422 -i ~/.ssh/id_ed25519 githubuser@37.221.71.183 "cd /opt/ds/src/airflow_prod && \
+            docker compose down --volumes --remove-orphans && \
+            docker ps -a --filter "name=airflow_docker_prod_" --format "{{.ID}}" | xargs -r docker stop && \
+            docker ps -a --filter "name=airflow_docker_prod_" --format "{{.ID}}" | xargs -r docker rm && \
+            sh scripts/start.sh && \
+            docker compose up -d"

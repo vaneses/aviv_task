@@ -1,0 +1,34 @@
+x-common:
+    &common
+    schema:       public
+
+tables:
+    task:
+        <<: *common
+        name:           raw__listings
+        description: |
+            The table stores listings.
+        columns:
+            - listing_id            text # NOT NULL
+            - property_type         text #NOT NULL CHECK (status IN ('draft', 'active', 'archived'))
+            - city                  text
+            - region                text
+            - price                 numeric(12,2)
+            - created_at            timestamp
+            - updated_at            timestamp
+            - agent_id              text
+            - file_name             text
+            - load_dt               timestamp
+
+    communication:
+        <<: *common
+        name:           raw__contacts
+        description: |
+            The table stores the history of communications with users.
+        columns:
+            - contact_id            text
+            - listing_id            text
+            - contact_source        text
+            - contact_timestamp     timestamp
+            - file_name             text
+            - load_dt               timestamp

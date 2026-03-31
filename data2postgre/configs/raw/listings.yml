@@ -1,0 +1,35 @@
+name: listings data table
+description: |
+    The table is formed by uploading new data once every hour.
+authors:
+    - Ivan Savin
+
+source:
+    directory:         new_data
+    prefix_file:       listings
+    fields:
+        - listing_id
+        - property_type
+        - city
+        - region
+        - price
+        - created_at
+        - updated_at
+        - agent_id
+
+
+    
+target:
+    schema:         public
+    name:           raw__listings
+    columns:
+        - listing_id            text # NOT NULL
+        - property_type         text #NOT NULL CHECK (status IN ('draft', 'active', 'archived'))
+        - city                  text
+        - region                text
+        - price                 numeric(12,2)
+        - created_at            timestamp
+        - updated_at            timestamp
+        - agent_id              text
+        - file_name             text
+        - load_dt               timestamp

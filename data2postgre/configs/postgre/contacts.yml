@@ -1,0 +1,40 @@
+name: stg contacts table
+description: |
+    The table is formed by uploading new data once an day.
+authors:
+    - Ivan Savin
+
+source:
+    params:
+        contact_table:            public.raw__contacts
+
+    sql: |
+        INSERT INTO {target_table} (
+            contact_id,
+            listing_id,
+            contact_source,
+            contact_timestamp
+        )
+        SELECT DISTINCT
+            s.contact_id,
+            s.listing_id,
+            s.contact_source,
+            s.contact_timestamp
+        FROM {contact_table} s
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM {target_table} t
+            WHERE t.contact_id = s.contact_id
+                AND t.listing_id = s.listing_id
+                AND t.contact_source = s.contact_source
+                AND t.contact_timestamp is not distinct from s.contact_timestamp
+        )
+
+target:
+    schema:            public
+    name:              stg__contacts
+    columns:
+        - contact_id            text
+        - listing_id            text
+        - contact_source        text
+        - contact_timestamp     timestamp

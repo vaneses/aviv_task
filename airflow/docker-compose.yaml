@@ -1,0 +1,65 @@
+name: aviv-task
+
+
+services:
+  airflow-dockerproxy:
+    image: tecnativa/docker-socket-proxy
+    container_name: ${DOCKER_PROXY_CONTAINER}
+    userns_mode: "host"
+    environment:
+      - CONTAINERS=1
+      - SERVICES=1
+      - TASKS=1
+      - EXEC=1
+      - IMAGES=1
+      - INFO=1
+      - PING=1
+      - VERSION=1
+      - BUILD=1
+      - EVENTS=1
+      - AUTH=1
+      - POST=1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: always
+    expose:
+      - 2375
+
+  airflow:
+    image: ${AIRFLOW_IMAGE_NAME}
+    container_name: airflow
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+    env_file:
+      - .env
+    command: >
+      bash -c "
+      airflow db init &&
+      airflow users create --username airflow --password airflow --firstname Admin --lastname User --role Admin --email admin@example.com &&
+      airflow connections add docker_registry_conn --conn-type docker --conn-login '$DOCKER_USERNAME' --conn-password '$DOCKER_PASSWORD' --conn-host 'https://index.docker.io/v1/';
+      airflow scheduler &
+      airflow webserver
+      "
+
+  analytics-db:
+    image: postgres:15
+    container_name: analytics-db
+    environment:
+      POSTGRES_USER: analytics
+      POSTGRES_PASSWORD: analytics
+      POSTGRES_DB: analytics
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U analytics" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - analytics_db_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  analytics_db_data:

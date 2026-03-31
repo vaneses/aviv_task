@@ -1,0 +1,38 @@
+name: superset agent ranking table
+description: |
+    The table is formed by uploading new data once an day.
+authors:
+    - Ivan Savin
+
+source:
+    params:
+        listing_table:            public.stg__listings
+        contact_table:            public.stg__contacts
+
+    sql: |
+        INSERT INTO {target_table} (
+            agent_id,
+            contact_source,
+            cnt_contacts
+        )
+        SELECT 
+            l.agent_id,
+            c.contact_source,
+            count(*) AS cnt_contacts
+        FROM {listing_table} l
+            INNER JOIN {contact_table} c
+                ON l.listing_id =c.listing_id 
+        GROUP BY
+            l.agent_id,
+            c.contact_source
+        ORDER BY 
+            c.contact_source,
+            count(*) desc
+
+target:
+    schema:            public
+    name:              superset__agents_ranking
+    columns:
+        - agent_id              text
+        - contact_source        text
+        - cnt_contacts          bigint

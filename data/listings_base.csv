@@ -1,0 +1,101 @@
+listing_id,property_type,city,region,price,created_at,updated_at,agent_id
+L0001,house,Paris,Ile-de-France,876778,2025-09-25 02:38:21,2025-10-09 07:25:21,A004
+L0002,house,Bordeaux,Nouvelle-Aquitaine,482323,2025-10-28 15:56:50,2025-11-24 16:57:50,A003
+L0003,apartment,Bordeaux,Nouvelle-Aquitaine,781262,2025-09-03 21:49:59,2025-10-09 04:34:59,A021
+L0004,house,Toulouse,Occitanie,762297,2025-10-14 22:43:58,2025-11-21 07:34:58,A001
+L0005,parking,Lyon,Auvergne-Rhone-Alpes,55753,2025-10-12 08:45:46,2025-11-02 16:54:46,A007
+L0006,commercial,Marseille,Provence-Alpes-Cote dAzur,314350,2025-09-10 08:06:48,2025-10-04 11:28:48,A012
+L0007,house,Paris,Ile-de-France,1263483,2025-10-23 09:30:07,2025-10-30 21:35:07,A018
+L0008,apartment,Lille,Hauts-de-France,798564,2025-10-06 10:40:14,2025-11-11 17:25:14,A003
+L0009,apartment,Lyon,Auvergne-Rhone-Alpes,453445,2025-09-09 01:55:43,2025-11-02 09:50:43,A004
+L0010,apartment,Toulouse,Occitanie,532554,2025-09-17 03:00:41,2025-10-10 14:13:41,A022
+L0011,apartment,Lille,Hauts-de-France,224870,2025-10-30 11:22:41,2025-11-28 20:00:00,A008
+L0012,apartment,Toulouse,Occitanie,433060,2025-11-02 11:18:27,2025-11-28 23:00:00,A011
+L0013,parking,Paris,Ile-de-France,25010,2025-11-20 02:56:19,2025-11-22 13:21:19,A009
+L0014,apartment,Bordeaux,Nouvelle-Aquitaine,479963,2025-09-21 23:27:20,2025-11-02 14:52:20,A021
+L0015,apartment,Marseille,Provence-Alpes-Cote dAzur,296413,2025-09-25 06:41:01,2025-11-12 00:15:01,A009
+L0016,house,Toulouse,Occitanie,1137603,2025-10-06 11:30:46,2025-10-20 16:02:46,A016
+L0017,apartment,Paris,Ile-de-France,264975,2025-09-16 04:08:45,2025-10-26 09:58:45,A022
+L0018,apartment,Paris,Ile-de-France,553457,2025-10-08 09:14:14,2025-11-15 23:47:14,A009
+L0019,commercial,Paris,Ile-de-France,340232,2025-11-06 12:30:01,2025-11-30 01:00:00,A025
+L0020,house,Paris,Ile-de-France,915514,2025-10-13 13:04:35,2025-10-24 03:04:35,A024
+L0021,parking,Marseille,Provence-Alpes-Cote dAzur,42806,2025-11-14 07:30:02,2025-11-26 00:28:02,A004
+L0022,parking,Marseille,Provence-Alpes-Cote dAzur,51874,2025-10-20 14:56:24,2025-11-27 21:05:24,A012
+L0023,parking,Bordeaux,Nouvelle-Aquitaine,44757,2025-09-01 09:19:57,2025-10-09 19:50:57,A001
+L0024,apartment,Marseille,Provence-Alpes-Cote dAzur,472451,2025-09-24 13:57:51,2025-09-27 21:53:51,A019
+L0025,commercial,Paris,Ile-de-France,1119195,2025-11-19 13:28:19,2025-11-24 07:17:19,A005
+L0026,apartment,Toulouse,Occitanie,726510,2025-09-17 08:46:25,2025-10-04 01:41:25,A020
+L0027,apartment,Lyon,Auvergne-Rhone-Alpes,715492,2025-11-13 15:53:43,2025-11-28 21:00:00,A010
+L0028,apartment,Lille,Hauts-de-France,541559,2025-10-13 20:50:49,2025-11-30 11:00:00,A008
+L0029,apartment,Marseille,Provence-Alpes-Cote dAzur,172056,2025-10-28 10:51:31,2025-11-30 04:00:00,A001
+L0030,apartment,Lille,Hauts-de-France,211733,2025-09-23 13:28:22,2025-09-27 15:23:22,A011
+L0031,apartment,Lyon,Auvergne-Rhone-Alpes,442004,2025-11-05 06:49:52,2025-11-30 10:00:00,A024
+L0032,commercial,Bordeaux,Nouvelle-Aquitaine,1091262,2025-09-24 22:13:28,2025-11-14 14:04:28,A014
+L0033,apartment,Paris,Ile-de-France,601989,2025-10-05 17:34:23,2025-11-02 07:03:23,A024
+L0034,apartment,Lille,Hauts-de-France,253198,2025-09-07 05:14:15,2025-10-03 04:35:15,A004
+L0035,apartment,Lyon,Auvergne-Rhone-Alpes,712336,2025-10-14 21:20:43,2025-10-23 10:31:43,A009
+L0036,apartment,Paris,Ile-de-France,614656,2025-11-18 18:49:41,2025-11-30 15:00:00,A021
+L0037,commercial,Paris,Ile-de-France,295586,2025-11-13 11:56:05,2025-11-29 16:00:00,A016
+L0038,apartment,Toulouse,Occitanie,211483,2025-09-17 07:37:56,2025-10-11 08:01:56,A009
+L0039,commercial,Toulouse,Occitanie,698210,2025-10-12 09:40:43,2025-11-26 09:30:43,A018
+L0040,house,Toulouse,Occitanie,624632,2025-09-19 18:29:38,2025-10-08 00:32:38,A019
+L0041,house,Paris,Ile-de-France,957676,2025-09-06 21:12:17,2025-09-10 15:42:17,A017
+L0042,commercial,Bordeaux,Nouvelle-Aquitaine,430160,2025-09-06 20:32:20,2025-10-08 23:26:20,A006
+L0043,apartment,Paris,Ile-de-France,396629,2025-10-10 12:51:54,2025-10-18 07:06:54,A019
+L0044,house,Bordeaux,Nouvelle-Aquitaine,471931,2025-10-12 00:51:53,2025-11-23 19:27:53,A017
+L0045,apartment,Marseille,Provence-Alpes-Cote dAzur,364181,2025-11-05 08:34:28,2025-11-30 02:00:00,A013
+L0046,apartment,Lille,Hauts-de-France,464569,2025-10-15 17:24:37,2025-11-04 19:24:37,A015
+L0047,house,Bordeaux,Nouvelle-Aquitaine,509675,2025-09-08 10:42:35,2025-10-12 17:14:35,A009
+L0048,apartment,Marseille,Provence-Alpes-Cote dAzur,222132,2025-09-25 01:13:26,2025-10-18 10:23:26,A015
+L0049,parking,Lille,Hauts-de-France,29825,2025-10-30 17:18:44,2025-11-30 18:00:00,A022
+L0050,parking,Marseille,Provence-Alpes-Cote dAzur,53475,2025-09-11 09:22:26,2025-11-10 13:38:26,A004
+L0051,parking,Lille,Hauts-de-France,46256,2025-09-16 10:13:11,2025-10-03 19:51:11,A007
+L0052,house,Lyon,Auvergne-Rhone-Alpes,853614,2025-10-20 09:41:18,2025-11-20 18:38:18,A002
+L0053,apartment,Toulouse,Occitanie,440120,2025-09-05 14:43:46,2025-09-06 01:32:46,A005
+L0054,house,Marseille,Provence-Alpes-Cote dAzur,638861,2025-11-12 07:11:35,2025-11-29 15:00:00,A018
+L0055,apartment,Paris,Ile-de-France,306294,2025-10-24 07:19:03,2025-10-26 18:56:03,A018
+L0056,apartment,Lyon,Auvergne-Rhone-Alpes,193860,2025-10-01 06:17:38,2025-10-24 08:14:38,A012
+L0057,apartment,Lyon,Auvergne-Rhone-Alpes,257786,2025-10-05 16:07:51,2025-11-24 10:03:51,A014
+L0058,commercial,Lille,Hauts-de-France,424121,2025-09-24 07:38:16,2025-11-18 13:29:16,A006
+L0059,parking,Paris,Ile-de-France,21754,2025-11-11 20:19:10,2025-11-29 16:00:00,A022
+L0060,parking,Lyon,Auvergne-Rhone-Alpes,27485,2025-09-16 18:57:28,2025-11-06 17:03:28,A013
+L0061,parking,Toulouse,Occitanie,24577,2025-09-20 17:02:18,2025-11-12 07:24:18,A010
+L0062,parking,Lyon,Auvergne-Rhone-Alpes,24609,2025-09-03 15:08:31,2025-10-15 21:33:31,A011
+L0063,apartment,Paris,Ile-de-France,442683,2025-10-05 10:13:47,2025-11-16 02:38:47,A022
+L0064,commercial,Bordeaux,Nouvelle-Aquitaine,794471,2025-09-04 00:18:50,2025-09-11 08:29:50,A019
+L0065,commercial,Marseille,Provence-Alpes-Cote dAzur,180231,2025-09-11 20:35:46,2025-10-20 09:57:46,A024
+L0066,parking,Toulouse,Occitanie,49728,2025-10-20 23:42:07,2025-10-28 12:39:07,A019
+L0067,apartment,Paris,Ile-de-France,607239,2025-09-01 11:56:27,2025-10-05 05:39:27,A024
+L0068,commercial,Lille,Hauts-de-France,513212,2025-10-06 16:41:51,2025-11-02 19:23:51,A011
+L0069,house,Lille,Hauts-de-France,561358,2025-11-10 05:08:56,2025-11-29 23:00:00,A022
+L0070,apartment,Toulouse,Occitanie,460016,2025-10-25 03:52:28,2025-11-02 10:18:28,A022
+L0071,commercial,Lille,Hauts-de-France,464961,2025-10-31 02:15:13,2025-11-29 07:00:00,A001
+L0072,apartment,Lyon,Auvergne-Rhone-Alpes,600770,2025-11-16 14:57:02,2025-11-29 22:00:00,A015
+L0073,apartment,Lille,Hauts-de-France,374082,2025-10-20 23:07:18,2025-11-20 22:17:18,A022
+L0074,apartment,Bordeaux,Nouvelle-Aquitaine,799342,2025-10-03 21:02:42,2025-10-09 04:45:42,A010
+L0075,apartment,Lyon,Auvergne-Rhone-Alpes,304511,2025-09-03 16:54:55,2025-09-06 00:24:55,A020
+L0076,parking,Paris,Ile-de-France,39846,2025-10-11 13:43:03,2025-11-30 06:00:00,A023
+L0077,house,Toulouse,Occitanie,1138132,2025-09-25 00:31:29,2025-10-04 21:15:29,A001
+L0078,parking,Paris,Ile-de-France,37862,2025-09-22 13:56:12,2025-10-04 12:29:12,A015
+L0079,apartment,Lyon,Auvergne-Rhone-Alpes,277253,2025-10-15 15:37:59,2025-10-24 06:19:59,A017
+L0080,commercial,Bordeaux,Nouvelle-Aquitaine,765422,2025-11-13 15:51:36,2025-11-28 20:00:00,A017
+L0081,apartment,Bordeaux,Nouvelle-Aquitaine,617574,2025-09-16 18:51:53,2025-11-03 10:19:53,A009
+L0082,parking,Lille,Hauts-de-France,28173,2025-11-14 16:28:30,2025-11-29 02:00:00,A008
+L0083,apartment,Paris,Ile-de-France,449607,2025-09-24 02:24:34,2025-10-11 12:44:34,A018
+L0084,apartment,Lyon,Auvergne-Rhone-Alpes,392495,2025-10-08 12:32:12,2025-11-21 17:17:12,A007
+L0085,apartment,Toulouse,Occitanie,496954,2025-10-24 00:22:32,2025-11-22 13:25:32,A007
+L0086,parking,Toulouse,Occitanie,48278,2025-11-07 20:41:09,2025-11-09 15:05:09,A016
+L0087,apartment,Marseille,Provence-Alpes-Cote dAzur,463118,2025-11-13 11:43:27,2025-11-28 19:00:00,A024
+L0088,apartment,Bordeaux,Nouvelle-Aquitaine,381251,2025-10-18 17:39:25,2025-11-02 02:06:25,A016
+L0089,apartment,Marseille,Provence-Alpes-Cote dAzur,573956,2025-11-10 15:27:53,2025-11-21 06:25:53,A005
+L0090,commercial,Bordeaux,Nouvelle-Aquitaine,156552,2025-10-09 14:08:01,2025-11-16 08:50:01,A001
+L0091,apartment,Toulouse,Occitanie,292291,2025-10-16 03:50:07,2025-10-27 05:06:07,A013
+L0092,apartment,Toulouse,Occitanie,492722,2025-10-04 02:25:59,2025-11-21 14:42:59,A025
+L0093,commercial,Toulouse,Occitanie,629051,2025-09-09 06:51:19,2025-10-09 07:38:19,A018
+L0094,apartment,Marseille,Provence-Alpes-Cote dAzur,385113,2025-11-03 10:56:43,2025-11-08 06:58:43,A025
+L0095,apartment,Lyon,Auvergne-Rhone-Alpes,359044,2025-09-03 07:29:19,2025-10-12 11:44:19,A005
+L0096,apartment,Paris,Ile-de-France,741364,2025-09-22 11:53:39,2025-10-22 10:09:39,A025
+L0097,apartment,Bordeaux,Nouvelle-Aquitaine,786745,2025-11-12 22:47:35,2025-11-30 08:00:00,A010
+L0098,apartment,Paris,Ile-de-France,477110,2025-10-27 05:42:13,2025-11-28 21:00:00,A007
+L0099,apartment,Lille,Hauts-de-France,404646,2025-09-11 05:26:50,2025-10-25 15:20:50,A022
+L0100,house,Paris,Ile-de-France,1486846,2025-11-16 07:40:21,2025-11-18 19:14:21,A014

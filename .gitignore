@@ -1,0 +1,12 @@
+.idea
+__pycache__/
+.env-local
+.DS_Store
+connections/
+!base_ds/connections/
+connections.egg-info/
+catboost_info/
+tmp_dir/
+# Ignore all checkpoint files
+*-checkpoint
+*-checkpoint.*

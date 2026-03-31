@@ -1,0 +1,4 @@
+include connections/credentials.yml
+include connections/mongodb-rootCA.crt
+include connections/Example.ipynb
+include connections/utils.py

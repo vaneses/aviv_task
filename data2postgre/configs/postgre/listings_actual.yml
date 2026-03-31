@@ -1,0 +1,86 @@
+name: stg listings table
+description: |
+    The table is formed by uploading new data once an day.
+authors:
+    - Ivan Savin
+
+source:
+    params:
+        listing_table:            public.raw__listings
+
+    sql: |
+        WITH new_data AS (
+            SELECT
+                listing_id,
+                property_type,
+                city,
+                region,
+                price,
+                created_at,
+                updated_at,
+                agent_id,
+                ROW_NUMBER() OVER (PARTITION BY listing_id ORDER BY updated_at DESC) AS rnk
+            FROM {listing_table} n
+            WHERE
+                n.updated_at >= COALESCE(
+                    (SELECT max(updated_at) from {target_table}), timestamp '1900-01-01'
+                ) OR n.created_at >= COALESCE(
+                    (SELECT max(updated_at) from {target_table}), timestamp '1900-01-01'
+                )
+        ), new_data_sorted AS (
+            SELECT
+                listing_id,
+                property_type,
+                city,
+                region,
+                price,
+                created_at,
+                updated_at,
+                agent_id
+            FROM new_data
+            WHERE rnk=1
+        )
+        INSERT INTO {target_table} as tgt (
+            listing_id,
+            property_type,
+            city,
+            region,
+            price,
+            created_at,
+            updated_at,
+            agent_id
+        )
+        SELECT
+            listing_id,
+            property_type,
+            city,
+            region,
+            price,
+            created_at,
+            updated_at,
+            agent_id
+        FROM new_data_sorted
+        ON CONFLICT (listing_id) DO UPDATE
+        SET
+            property_type = excluded.property_type,
+            city = excluded.city,
+            region = excluded.region,
+            price = excluded.price,
+            created_at = excluded.created_at,
+            updated_at = excluded.updated_at,
+            agent_id = excluded.agent_id
+        WHERE excluded.updated_at > tgt.updated_at
+
+
+target:
+    schema:            public
+    name:              stg__listings
+    columns:
+        - listing_id            text    primary key
+        - property_type         text   #NOT NULL CHECK (status IN ('draft', 'active', 'archived'))
+        - city                  text
+        - region                text
+        - price                 numeric(12,2)
+        - created_at            timestamp
+        - updated_at            timestamp
+        - agent_id              text

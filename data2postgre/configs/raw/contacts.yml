@@ -1,0 +1,26 @@
+name: contacts data table
+description: |
+    The table is formed by uploading new data once every hour.
+authors:
+    - Ivan Savin
+
+source:
+    directory:      new_data
+    prefix_file:    contacts
+    fields:
+        - contact_id
+        - listing_id
+        - contact_source
+        - contact_timestamp
+
+    
+target:
+    schema:         public
+    name:           raw__contacts
+    columns:
+        - contact_id            text
+        - listing_id            text
+        - contact_source        text
+        - contact_timestamp     timestamp
+        - file_name             text
+        - load_dt               timestamp
