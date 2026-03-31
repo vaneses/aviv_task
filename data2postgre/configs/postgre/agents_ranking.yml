@@ -8,17 +8,20 @@ source:
     params:
         listing_table:            public.stg__listings
         contact_table:            public.stg__contacts
+        days_count:               120
 
     sql: |
         INSERT INTO {target_table} (
             agent_id,
             contact_source,
-            cnt_contacts
+            cnt_contacts,
+            cnt_contacts_last_120_days
         )
         SELECT 
             l.agent_id,
             c.contact_source,
-            count(*) AS cnt_contacts
+            count(*) AS cnt_contacts,
+            count(*) FILTER (WHERE now()::date - c.contact_timestamp::date <= {days_count})
         FROM {listing_table} l
             INNER JOIN {contact_table} c
                 ON l.listing_id =c.listing_id 
@@ -33,6 +36,7 @@ target:
     schema:            public
     name:              superset__agents_ranking
     columns:
-        - agent_id              text
-        - contact_source        text
-        - cnt_contacts          bigint
+        - agent_id                            text
+        - contact_source                      text
+        - cnt_contacts                        bigint
+        - cnt_contacts_last_120_days          bigint

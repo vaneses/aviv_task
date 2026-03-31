@@ -1,0 +1,35 @@
+name: superset month dynamic table
+description: |
+    The table is formed by uploading new data once an day.
+authors:
+    - Ivan Savin
+
+source:
+    params:
+        listing_table:            public.stg__listings
+        contact_table:            public.stg__contacts
+
+    sql: |
+        INSERT INTO {target_table} (
+            month_dt,
+            city,
+            cnt_contacts
+        )
+        SELECT 
+            date_trunc('month', c.contact_timestamp) AS month_dt,
+            l.city,
+            count(*) AS cnt_contacts
+        FROM {listing_table} l
+            INNER JOIN {contact_table} c
+                ON l.listing_id =c.listing_id 
+        GROUP BY
+            l.city,
+            date_trunc('month', c.contact_timestamp)
+
+target:
+    schema:            public
+    name:              superset__month_dynamic
+    columns:
+        - month_dt                            timestamp
+        - city                                text
+        - cnt_contacts                        bigint

@@ -1,0 +1,40 @@
+name: superset property type and regions table
+description: |
+    The table is formed by uploading new data once an day.
+authors:
+    - Ivan Savin
+
+source:
+    params:
+        listing_table:            public.stg__listings
+        contact_table:            public.stg__contacts
+        days_count:               120
+
+    sql: |
+        INSERT INTO {target_table} (
+            property_type,
+            region,
+            cnt_contacts,
+            cnt_contacts_last_120_days
+        )
+        SELECT 
+            l.property_type,
+            l.region,
+            count(*) AS cnt_contacts,
+            count(*) FILTER (WHERE now()::date - c.contact_timestamp::date <= {days_count})
+        FROM {listing_table} l
+            INNER JOIN {contact_table} c
+                ON l.listing_id =c.listing_id 
+        GROUP BY
+            l.property_type,
+            l.region
+
+
+target:
+    schema:            public
+    name:              superset__type_and_region
+    columns:
+        - property_type                       text
+        - region                              text
+        - cnt_contacts                        bigint
+        - cnt_contacts_last_120_days          bigint

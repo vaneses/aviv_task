@@ -61,5 +61,46 @@ services:
       - analytics_db_data:/var/lib/postgresql/data
     restart: always
 
+  superset-db:
+    image: postgres:15
+    container_name: superset-db
+    environment:
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset
+      POSTGRES_DB: superset
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U superset" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - superset_db_data:/var/lib/postgresql/data
+    restart: always
+
+  superset:
+    image: apache/superset:latest-dev
+    container_name: superset
+    depends_on:
+      superset-db:
+        condition: service_healthy
+      analytics-db:
+        condition: service_healthy
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: "dev_secret_key_change_me"
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+    volumes:
+      - ./superset:/app/pythonpath
+    command: >
+      bash -c "
+      superset db upgrade &&
+      superset fab create-admin --username admin --firstname Admin --lastname User --email admin@example.com --password admin &&
+      superset init &&
+      superset run -h 0.0.0.0 -p 8088
+      "
+    restart: always
+
 volumes:
   analytics_db_data:
+  superset_db_data:
